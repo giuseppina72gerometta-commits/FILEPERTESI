@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IL SANGUE E IL SISTEMA IMMUNITARIO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffd6e8 0%, #ffe8f5 50%, #fff0f8 100%);
+            padding: 20px;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.3);
+        }
+
+        h1 {
+            color: #e91e63;
+            font-size: 42px;
+            text-align: center;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 6px rgba(233, 30, 99, 0.3);
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            color: #ff4081;
+            font-size: 32px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border-bottom: 4px solid #ff4081;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #f50057;
+            font-size: 26px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        p, li {
+            font-size: 22px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .riassunto {
+            background: linear-gradient(135deg, #ffd6e8 0%, #ffb3d9 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 5px solid #ff4081;
+        }
+
+        .parola-chiave {
+            background: #ff4081;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 5px;
+            font-size: 20px;
+        }
+
+        .immagine-box {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #fff0f8;
+            border-radius: 20px;
+            border: 3px solid #ff4081;
+        }
+
+        .immagine-box img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .schema {
+            background: white;
+            border: 4px solid #ff4081;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .componente {
+            background: linear-gradient(135deg, #ffebf0 0%, #ffd6e8 100%);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 15px;
+            border-left: 8px solid #e91e63;
+        }
+
+        .quiz-section {
+            background: #fff9e6;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border: 5px solid #ffc107;
+        }
+
+        .domanda {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 15px;
+            border: 3px solid #ff4081;
+        }
+
+        .opzione {
+            background: #ffebf0;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+            font-size: 20px;
+            text-transform: uppercase;
+        }
+
+        .opzione:hover {
+            background: #ffd6e8;
+            border-color: #ff4081;
+            transform: scale(1.02);
+        }
+
+        .opzione.corretta {
+            background: #c8e6c9;
+            border-color: #4caf50;
+            font-weight: bold;
+        }
+
+        .opzione.sbagliata {
+            background: #ffcdd2;
+            border-color: #f44336;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            display: none;
+            text-transform: uppercase;
+            font-size: 20px;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.corretto {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .feedback.sbagliato {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ff4081 0%, #e91e63 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 22px;
+            border-radius: 15px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin: 10px 5px;
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.4);
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.5);
+        }
+
+        .punteggio {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #e91e63;
+            margin-top: 20px;
+            padding: 20px;
+            background: #fff0f8;
+            border-radius: 15px;
+            text-transform: uppercase;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li:before {
+            content: "🔴 ";
+            font-size: 18px;
+        }
+
+        .emoji {
+            font-size: 48px;
+            display: inline-block;
+            margin: 10px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .animato {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🩸 IL SANGUE E IL SISTEMA IMMUNITARIO 🛡️</h1>
+        
+        <div class="riassunto">
+            <h2>📚 RIASSUNTO IMPORTANTE</h2>
+            <p><strong>IL SANGUE</strong> È UN LIQUIDO ROSSO CHE SCORRE IN TUTTO IL NOSTRO CORPO ATTRAVERSO I VASI SANGUIGNI. È COMPOSTO DA UNA PARTE LIQUIDA (IL PLASMA) E DA CELLULE SPECIALI.</p>
+            <br>
+            <p><strong>IL SISTEMA IMMUNITARIO</strong> È IL NOSTRO ESERCITO INTERNO CHE CI DIFENDE DA VIRUS, BATTERI E MALATTIE. USA CELLULE SPECIALI DEL SANGUE PER COMBATTERE I NEMICI!</p>
+            <br>
+            <div style="text-align: center;">
+                <span class="parola-chiave">SANGUE</span>
+                <span class="parola-chiave">PLASMA</span>
+                <span class="parola-chiave">GLOBULI ROSSI</span>
+                <span class="parola-chiave">GLOBULI BIANCHI</span>
+                <span class="parola-chiave">PIASTRINE</span>
+                <span class="parola-chiave">DIFESE</span>
+                <span class="parola-chiave">ANTICORPI</span>
+            </div>
+        </div>
+
+        <h2>🩸 CHE COS'È IL SANGUE?</h2>
+        
+        <div class="immagine-box">
+            <div style="background: linear-gradient(to bottom, #ffe5e5 0%, #ffcccc 100%); padding: 60px; border-radius: 20px;">
+                <div style="text-align: center; font-size: 80px;">
+                    🩸
+                </div>
+                <div style="text-align: center; font-size: 24px; color: #c62828; margin-top: 20px; text-transform: uppercase; font-weight: bold;">
+                    IL SANGUE SCORRE IN TUTTO IL CORPO
+                </div>
+            </div>
+        </div>
+
+        <p>IL SANGUE È UN LIQUIDO SPECIALE CHE GIRA CONTINUAMENTE NEL NOSTRO CORPO. È ROSSO E MOLTO IMPORTANTE PER LA VITA!</p>
+
+        <h3>🎯 COSA FA IL SANGUE?</h3>
+        <ul>
+            <li>PORTA L'OSSIGENO A TUTTE LE PARTI DEL CORPO</li>
+            <li>PORTA IL NUTRIMENTO (CIBO) ALLE CELLULE</li>
+            <li>PORTA VIA I RIFIUTI E LE SOSTANZE CATTIVE</li>
+            <li>CI DIFENDE DALLE MALATTIE</li>
+            <li>CONTROLLA LA TEMPERATURA DEL CORPO</li>
+        </ul>
+
+        <h2>🔬 DI COSA È FATTO IL SANGUE?</h2>
+
+        <div class="schema">
+            <h3 style="text-align: center;">I 4 COMPONENTI DEL SANGUE</h3>
+            
+            <div class="componente">
+                <h3>💧 1. PLASMA (55%)</h3>
+                <div class="immagine-box">
+                    <div style="background: #ffffcc; padding: 40px; border-radius: 15px;">
+                        <div style="font-size: 60px; text-align: center;">💧</div>
+                        <p style="text-align: center; font-size: 20px; color: #f57f17;">LIQUIDO GIALLO</p>
+                    </div>
+                </div>
+                <p>È LA PARTE LIQUIDA DEL SANGUE, DI COLORE GIALLO CHIARO. È COME L'ACQUA DEL SANGUE!</p>
+            </div>
+
+            <div class="componente">
+                <h3>🔴 2. GLOBULI ROSSI (44%)</h3>
+                <div class="immagine-box">
+                    <div style="background: #ffcccc; padding: 40px; border-radius: 15px;">
+                        <div style="font-size: 60px; text-align: center;">🔴🔴🔴</div>
+                        <p style="text-align: center; font-size: 20px; color: #c62828;">CELLULE ROSSE</p>
+                    </div>
+                </div>
+                <p>SONO LE CELLULE PIÙ NUMEROSE! PORTANO L'OSSIGENO A TUTTO IL CORPO. SONO ROSSI!</p>
+                <p><span class="parola-chiave">EMOGLOBINA</span> = LA PROTEINA CHE RENDE IL SANGUE ROSSO E PORTA L'OSSIGENO</p>
+            </div>
+
+            <div class="componente">
+                <h3>⚪ 3. GLOBULI BIANCHI (MENO DELL'1%)</h3>
+                <div class="immagine-box">
+                    <div style="background: #e8f5e9; padding: 40px; border-radius: 15px;">
+                        <div style="font-size: 60px; text-align: center;">⚪🛡️</div>
+                        <p style="text-align: center; font-size: 20px; color: #2e7d32;">I DIFENSORI!</p>
+                    </div>
+                </div>
+                <p>SONO I SOLDATI DEL CORPO! CI DIFENDONO DA VIRUS, BATTERI E MALATTIE. SONO BIANCHI!</p>
+            </div>
+
+            <div class="componente">
+                <h3>🩹 4. PIASTRINE (MENO DELL'1%)</h3>
+                <div class="immagine-box">
+                    <div style="background: #fff3e0; padding: 40px; border-radius: 15px;">
+                        <div style="font-size: 60px; text-align: center;">🩹</div>
+                        <p style="text-align: center; font-size: 20px; color: #e65100;">I RIPARATORI!</p>
+                    </div>
+                </div>
+                <p>SONO PICCOLE MA IMPORTANTI! QUANDO CI FERIAMO, LE PIASTRINE FERMANO IL SANGUE E FANNO LA CROSTA!</p>
+            </div>
+        </div>
+
+        <h2>🛡️ IL SISTEMA IMMUNITARIO</h2>
+
+        <div class="immagine-box">
+            <div style="background: linear-gradient(to bottom, #e8f5e9 0%, #c8e6c9 100%); padding: 60px; border-radius: 20px;">
+                <div style="text-align: center; font-size: 100px;">
+                    🛡️💪
+                </div>
+                <div style="text-align: center; font-size: 24px; color: #2e7d32; margin-top: 20px; text-transform: uppercase; font-weight: bold;">
+                    IL NOSTRO ESERCITO INTERNO!
+                </div>
+            </div>
+        </div>
+
+        <p>IL SISTEMA IMMUNITARIO È L'INSIEME DI TUTTE LE DIFESE DEL NOSTRO CORPO. È COME UN ESERCITO CHE CI PROTEGGE!</p>
+
+        <h3>👾 CONTRO CHI CI DIFENDE?</h3>
+        <ul>
+            <li>VIRUS (COME IL RAFFREDDORE E L'INFLUENZA) 🦠</li>
+            <li>BATTERI (CHE POSSONO FARCI AMMALARE) 🦠</li>
+            <li>FUNGHI 🍄</li>
+            <li>SOSTANZE ESTRANEE PERICOLOSE ⚠️</li>
+        </ul>
+
+        <h3>⚔️ COME CI DIFENDE?</h3>
+
+        <div class="schema">
+            <div class="componente">
+                <h3>1️⃣ PRIMA LINEA DI DIFESA</h3>
+                <ul>
+                    <li>LA PELLE (COME UN MURO!) 🧱</li>
+                    <li>LE LACRIME (LAVANO VIA I GERMI) 😢</li>
+                    <li>LA SALIVA (UCCIDE I BATTERI) 💧</li>
+                    <li>I PELI DEL NASO (FILTRANO L'ARIA) 👃</li>
+                </ul>
+            </div>
+
+            <div class="componente">
+                <h3>2️⃣ SECONDA LINEA DI DIFESA: I GLOBULI BIANCHI!</h3>
+                <div class="immagine-box">
+                    <div style="background: white; padding: 30px; border-radius: 15px;">
+                        <div style="font-size: 50px; text-align: center;">⚪ → 🦠 → 💥</div>
+                        <p style="text-align: center; font-size: 20px; color: #2e7d32; margin-top: 15px;">IL GLOBULO BIANCO MANGIA IL VIRUS!</p>
+                    </div>
+                </div>
+                <p>I GLOBULI BIANCHI SONO I VERI EROI! TROVANO I NEMICI E LI DISTRUGGONO!</p>
+            </div>
+
+            <div class="componente">
+                <h3>3️⃣ GLI ANTICORPI: LE ARMI SPECIALI!</h3>
+                <p><span class="parola-chiave">ANTICORPI</span> = SONO PROTEINE SPECIALI CHE RICONOSCONO E ATTACCANO I NEMICI</p>
+                <p>OGNI ANTICORPO È FATTO PER UN NEMICO SPECIFICO, COME UNA CHIAVE PER UNA SERRATURA! 🔑🔒</p>
+            </div>
+        </div>
+
+        <h3>💉 I VACCINI: COME FUNZIONANO?</h3>
+        <div class="componente">
+            <p>I VACCINI SONO COME UN ALLENAMENTO PER IL SISTEMA IMMUNITARIO!</p>
+            <br>
+            <p>INSEGNANO AL CORPO A RICONOSCERE I NEMICI SENZA FARCI AMMALARE DAVVERO. COSÌ QUANDO ARRIVA IL VERO NEMICO, IL CORPO SA GIÀ COME SCONFIGGERLO! 💪</p>
+            <div style="text-align: center; margin-top: 20px; font-size: 40px;">
+                💉 → 🛡️ → 😊
+            </div>
+        </div>
+
+        <h2>🎮 ORA FACCIAMO IL QUIZ!</h2>
+
+        <div class="quiz-section">
+            <h3>DOMANDA 1</h3>
+            <div class="domanda">
+                <p><strong>DI CHE COLORE È IL SANGUE?</strong></p>
+                <div class="opzione" onclick="rispondi(this, false, 1)">A) BLU</div>
+                <div class="opzione" onclick="rispondi(this, true, 1)">B) ROSSO</div>
+                <div class="opzione" onclick="rispondi(this, false, 1)">C) VERDE</div>
+                <div class="feedback" id="feedback1"></div>
+            </div>
+
+            <h3>DOMANDA 2</h3>
+            <div class="domanda">
+                <p><strong>QUALE COMPONENTE DEL SANGUE PORTA L'OSSIGENO?</strong></p>
+                <div class="opzione" onclick="rispondi(this, false, 2)">A) GLOBULI BIANCHI</div>
+                <div class="opzione" onclick="rispondi(this, true, 2)">B) GLOBULI ROSSI</div>
+                <div class="opzione" onclick="rispondi(this, false, 2)">C) PIASTRINE</div>
+                <div class="feedback" id="feedback2"></div>
+            </div>
+
+            <h3>DOMANDA 3</h3>
+            <div class="domanda">
+                <p><strong>CHI CI DIFENDE DA VIRUS E BATTERI?</strong></p>
+                <div class="opzione" onclick="rispondi(this, false, 3)">A) GLOBULI ROSSI</div>
+                <div class="opzione" onclick="rispondi(this, true, 3)">B) GLOBULI BIANCHI</div>
+                <div class="opzione" onclick="rispondi(this, false, 3)">C) PLASMA</div>
+                <div class="feedback" id="feedback3"></div>
+            </div>
+
+            <h3>DOMANDA 4</h3>
+            <div class="domanda">
+                <p><strong>COSA FANNO LE PIASTRINE?</strong></p>
+                <div class="opzione" onclick="rispondi(this, false, 4)">A) PORTANO L'OSSIGENO</div>
+                <div class="opzione" onclick="rispondi(this, true, 4)">B) FERMANO IL SANGUE QUANDO CI FERIAMO</div>
+                <div class="opzione" onclick="rispondi(this, false, 4)">C) COMBATTONO I VIRUS</div>
+                <div class="feedback" id="feedback4"></div>
+            </div>
+
+            <h3>DOMANDA 5</h3>
+            <div class="domanda">
+                <p><strong>COME SI CHIAMA LA PARTE LIQUIDA DEL SANGUE?</strong></p>
+                <div class="opzione" onclick="rispondi(this, false, 5)">A) ACQUA</div>
+                <div class="opzione" onclick="rispondi(this, true, 5)">B) PLASMA</div>
+                <div class="opzione" onclick="rispondi(this, false, 5)">C) SIERO</div>
+                <div class="feedback" id="feedback5"></div>
+            </div>
+
+            <h3>DOMANDA 6</h3>
+            <div class="domanda">
+                <p><strong>COSA SONO GLI ANTICORPI?</strong></p>
+                <div class="opzione" onclick="rispondi(this, false, 6)">A) CELLULE DEL SANGUE</div>
+                <div class="opzione" onclick="rispondi(this, true, 6)">B) PROTEINE CHE ATTACCANO I NEMICI</div>
+                <div class="opzione" onclick="rispondi(this, false, 6)">C) VITAMINE</div>
+                <div class="feedback" id="feedback6"></div>
+            </div>
+
+            <h3>DOMANDA 7</h3>
+            <div class="domanda">
+                <p><strong>A COSA SERVONO I VACCINI?</strong></p>
+                <div class="opzione" onclick="rispondi(this, true, 7)">A) AD ALLENARE IL SISTEMA IMMUNITARIO</div>
+                <div class="opzione" onclick="rispondi(this, false, 7)">B) A CURARE LE MALATTIE</div>
+                <div class="opzione" onclick="rispondi(this, false, 7)">C) A FARE PIÙ SANGUE</div>
+                <div class="feedback" id="feedback7"></div>
+            </div>
+
+            <h3>DOMANDA 8</h3>
+            <div class="domanda">
+                <p><strong>QUAL È LA PRIMA LINEA DI DIFESA DEL CORPO?</strong></p>
+                <div class="opzione" onclick="rispondi(this, false, 8)">A) IL SANGUE</div>
+                <div class="opzione" onclick="rispondi(this, true, 8)">B) LA PELLE</div>
+                <div class="opzione" onclick="rispondi(this, false, 8)">C) LO STOMACO</div>
+                <div class="feedback" id="feedback8"></div>
+            </div>
+
+            <div class="punteggio" id="punteggio">
+                RISPOSTE CORRETTE: <span id="corrette">0</span>/8 🎯
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="ricomincia()">🔄 RICOMINCIA IL QUIZ</button>
+            </div>
+        </div>
+
+        <h2>📝 RIPASSO FINALE</h2>
+        
+        <div class="riassunto">
+            <h3>🎯 PUNTI CHIAVE DA RICORDARE:</h3>
+            <br>
+            <ul>
+                <li>IL SANGUE È UN LIQUIDO ROSSO CHE GIRA NEL CORPO</li>
+                <li>È FATTO DI: PLASMA, GLOBULI ROSSI, GLOBULI BIANCHI E PIASTRINE</li>
+                <li>I GLOBULI ROSSI PORTANO L'OSSIGENO</li>
+                <li>I GLOBULI BIANCHI CI DIFENDONO DALLE MALATTIE</li>
+                <li>LE PIASTRINE FERMANO IL SANGUE QUANDO CI FERIAMO</li>
+                <li>IL SISTEMA IMMUNITARIO È IL NOSTRO ESERCITO INTERNO</li>
+                <li>GLI ANTICORPI SONO ARMI SPECIALI CONTRO I NEMICI</li>
+                <li>I VACCINI ALLENANO IL SISTEMA IMMUNITARIO</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; font-size: 60px;">
+            🎉 COMPLIMENTI! HAI FINITO! 🎉
+        </div>
+
+        <div style="text-align: center; margin-top: 20px; font-size: 24px; color: #e91e63; text-transform: uppercase;">
+            SEI UN CAMPIONE/UNA CAMPIONESSA! 🏆
+        </div>
+    </div>
+
+    <script>
+        let risposteCorrette = 0;
+        let risposte = new Array(8).fill(false);
+
+        function rispondi(elemento, corretto, domanda) {
+            // Trova tutti gli elementi opzione nella stessa domanda
+            const domandaDiv = elemento.parentElement;
+            const opzioni = domandaDiv.querySelectorAll('.opzione');
+            const feedback = document.getElementById('feedback' + domanda);
+            
+            // Rimuovi le classi precedenti
+            opzioni.forEach(opt => {
+                opt.classList.remove('corretta', 'sbagliata');
+            });
+            
+            // Aggiungi la classe appropriata
+            if (corretto) {
+                elemento.classList.add('corretta');
+                feedback.textContent = '✅ BRAVISSIMA! RISPOSTA CORRETTA! 🎉';
+                feedback.className = 'feedback show corretto';
+                
+                // Aggiungi punto solo se non aveva già risposto correttamente
+                if (!risposte[domanda - 1]) {
+                    risposteCorrette++;
+                    risposte[domanda - 1] = true;
+                }
+            } else {
+                elemento.classList.add('sbagliata');
+                feedback.textContent = '❌ OPS! RIPROVA! LEGGI BENE LA LEZIONE! 💪';
+                feedback.className = 'feedback show sbagliato';
+            }
+            
+            // Aggiorna il punteggio
+            document.getElementById('corrette').textContent = risposteCorrette;
+            
+            // Messaggio finale
+            if (risposteCorrette === 8) {
+                setTimeout(() => {
+                    alert('🎊 FANTASTICO! HAI RISPOSTO CORRETTAMENTE A TUTTE LE DOMANDE! SEI UN VERO ESPERTO/A! 🏆');
+                }, 500);
+            }
+        }
+
+        function ricomincia() {
+            risposteCorrette = 0;
+            risposte = new Array(8).fill(false);
+            document.getElementById('corrette').textContent = '0';
+            
+            // Rimuovi tutte le classi e nascondi i feedback
+            document.querySelectorAll('.opzione').forEach(opt => {
+                opt.classList.remove('corretta', 'sbagliata');
+            });
+            
+            document.querySelectorAll('.feedback').forEach(fb => {
+                fb.classList.remove('show');
+            });
+            
+            // Scroll to top
+            window.scrollTo({top: 0, behavior: 'smooth'});
+            
+            alert('✨ QUIZ RIAVVIATO! BUONA FORTUNA! 💪');
+        }
+    </script>
+</body>
+</html>
